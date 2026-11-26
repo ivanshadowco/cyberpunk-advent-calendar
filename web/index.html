@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cyberpunk Advent Calendar</title>
+  <style>
+    body { margin: 0; background: #0b0f17; color: #d6e2ff; font-family: ui-monospace, Consolas, monospace; }
+    header { padding: 40px 24px; text-align: center; border-bottom: 1px solid #1d2740; }
+    h1 { margin: 0 0 8px; font-size: 26px; letter-spacing: 1px; color: #7fe7ff; }
+    .sub { color: #6c7a99; font-size: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; max-width: 760px; margin: 36px auto; padding: 0 24px; }
+    .day { aspect-ratio: 1; border: 1px solid #23304d; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #3c4a6b; background: #0f1524; }
+    .day.open { color: #0b0f17; background: #7fe7ff; cursor: pointer; font-weight: 700; }
+    .day.open:hover { background: #a6f0ff; }
+    footer { text-align: center; color: #45527a; padding: 40px 0; font-size: 13px; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>CYBERPUNK ADVENT CALENDAR</h1>
+  <div class="sub">24 дня · 24 небольшие задачи · декабрь</div>
+</header>
+<div class="grid" id="grid"></div>
+<footer>pет-проект · все задачи в папке tasks/</footer>
+<script>
+  const opened = [1, 2, 3]; // дни, которые уже выложены
+  const grid = document.getElementById('grid');
+  for (let d = 1; d <= 24; d++) {
+    const el = document.createElement('div');
+    el.className = 'day' + (opened.includes(d) ? ' open' : '');
+    el.textContent = d;
+    if (opened.includes(d)) {
+      el.onclick = () => alert('День ' + d + ': смотри tasks/day' + String(d).padStart(2, '0') + '/README.md');
+    }
+    grid.appendChild(el);
+  }
+</script>
+</body>
+</html>
